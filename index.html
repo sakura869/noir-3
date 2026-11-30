@@ -739,15 +739,48 @@
         gap: 15px;
       }
 
-      .pdf-link {
-  display: inline-block;
-  margin-top: 18px;
-  padding: 10px 22px;
-  border-radius: 30px;
-  background: var(--green-dark);
-  color: white;
+      .program-link {
+  max-width: 760px;
+  margin: 30px auto 0;
+  padding: 20px 25px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: rgba(255,255,255,.55);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.program-link h3 {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.program-link p {
+  margin-top: 4px;
+  color: #777064;
+  font-size: 12px;
+}
+
+.program-link a {
+  flex-shrink: 0;
+  color: var(--green-dark);
   font-size: 13px;
-  transition: .2s;
+  font-weight: 600;
+}
+
+.program-link a:hover {
+  opacity: .7;
+}
+
+@media (max-width: 650px) {
+  .program-link {
+    padding: 18px;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
 }
 
 .pdf-link:hover {
@@ -999,18 +1032,18 @@
           </article>
         </div>
       </div>
-    </section>
-    
-<article class="guide-card">
-  <h3>支援プログラム</h3>
-  <p>事業所で実施している支援プログラムをご覧いただけます。</p>
+      <div class="program-link">
+  <div>
+    <h3>支援プログラム</h3>
+    <p>事業所で実施している支援プログラムをご覧いただけます。</p>
+  </div>
   <a href="支援プログラム.pdf"
      target="_blank"
-     rel="noopener noreferrer"
-     class="pdf-link">
-    支援プログラムを見る →
+     rel="noopener noreferrer">
+    PDFを見る <span>→</span>
   </a>
-</article>
+</div>
+    </section>
     
     <!-- ACCESS -->
    <section class="section access" id="access">
