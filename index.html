@@ -967,31 +967,35 @@
     </section>
 
     <!-- GUIDE -->
-    <section class="section guide" id="guide">
-      <div class="section-inner">
-        <div class="section-heading">
-          <span class="en">GUIDE</span>
-          <h2>ご利用案内</h2>
-          <p>ご利用までの流れや料金についてご案内します。</p>
-        </div>
+    <section class="guide" id="guide">
+  <div class="section-heading">
+    <span>GUIDE</span>
+    <h2>ご利用案内</h2>
+  </div>
 
-        <div class="guide-grid">
-          <article class="guide-card">
-            <h3>ご利用までの流れ</h3>
-            <p>お問い合わせからご利用開始までの流れをご案内します。</p>
-          </article>
-          <article class="guide-card">
-            <h3>ご利用料金</h3>
-            <p>利用料金や実費負担についてご案内します。</p>
-          </article>
-          <article class="guide-card">
-            <h3>よくあるご質問</h3>
-            <p>ご利用に関するご質問はお問い合わせください。</p>
-          </article>
-        </div>
-      </div>
-    </section>
+  <div class="guide-cards">
+    <button class="guide-card" onclick="openGuideImage('flow')">
+      <span>01</span>
+      <h3>ご利用までの流れ</h3>
+      <p>ご利用開始までの手順をご案内します</p>
+      <span class="guide-link">詳しく見る →</span>
+    </button>
 
+    <button class="guide-card" onclick="openGuideImage('price')">
+      <span>02</span>
+      <h3>ご利用料金</h3>
+      <p>利用料金についてご確認いただけます</p>
+      <span class="guide-link">詳しく見る →</span>
+    </button>
+  </div>
+</section>
+
+<!-- 画像ポップアップ -->
+<div class="guide-modal" id="guideModal" onclick="closeGuideImage(event)">
+  <button class="modal-close" onclick="closeGuideImage(event, true)">×</button>
+  <img id="guideModalImage" src="" alt="ご利用案内">
+</div>
+    
     <!-- ACCESS -->
     <section class="section access" id="access">
       <div class="section-inner">
