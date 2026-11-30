@@ -612,6 +612,26 @@
       font-size: 12px;
     }
 
+     border-radius: 30px;
+  color: var(--green-dark);
+  font-size: 12px;
+  transition: .2s;
+}
+
+.program-link a:hover {
+  background: var(--green-dark);
+  color: white;
+}
+
+@media (max-width: 650px) {
+  .program-link {
+    padding: 20px;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+  }
+}
+    
     /* RESPONSIVE */
     @media (max-width: 900px) {
       .header-inner {
@@ -738,54 +758,6 @@
         grid-template-columns: 1fr;
         gap: 15px;
       }
-
-      .program-link {
-  max-width: 760px;
-  margin: 30px auto 0;
-  padding: 20px 25px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  background: rgba(255,255,255,.55);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-}
-
-.program-link h3 {
-  font-size: 15px;
-  font-weight: 600;
-}
-
-.program-link p {
-  margin-top: 4px;
-  color: #777064;
-  font-size: 12px;
-}
-
-.program-link a {
-  flex-shrink: 0;
-  color: var(--green-dark);
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.program-link a:hover {
-  opacity: .7;
-}
-
-@media (max-width: 650px) {
-  .program-link {
-    padding: 18px;
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 10px;
-  }
-}
-
-.pdf-link:hover {
-  opacity: .8;
-}
 
       .facility-grid {
         grid-template-columns: 1fr;
@@ -1033,10 +1005,12 @@
         </div>
       </div>
       <div class="program-link">
-  <div>
+  <div class="program-info">
+    <span class="program-en">INFORMATION</span>
     <h3>支援プログラム</h3>
-    <p>事業所で実施している支援プログラムをご覧いただけます。</p>
+    <p>事業所の支援内容・プログラムについて</p>
   </div>
+
   <a href="支援プログラム.pdf"
      target="_blank"
      rel="noopener noreferrer">
