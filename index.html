@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="新潟市の児童発達支援・放課後等デイサービス 発達支援ノワール">
+  <title>発達支援ノワール｜その子らしさを大切に</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ivory: #f8f6f0;
+      --cream: #eee9dc;
+      --beige: #ded4c2;
+      --green: #87917a;
+      --green-dark: #596451;
+      --brown: #66594d;
+      --black: #292923;
+      --white: #fffefa;
+      --line: #e5e0d5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      font-family: "Zen Maru Gothic", sans-serif;
+      color: var(--black);
+      background: var(--ivory);
+      line-height: 1.9;
+      letter-spacing: .04em;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    /* HEADER */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(248, 246, 240, .96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(102, 89, 77, .1);
+    }
+
+    .header-inner {
+      max-width: 1400px;
+      height: 88px;
+      margin: auto;
+      padding: 0 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .brand img {
+      width: 58px;
+      height: 58px;
+      object-fit: contain;
+    }
+
+    .brand-name {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.5;
+      letter-spacing: .06em;
+    }
+
+    .brand-name small {
+      display: block;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: .15em;
+      color: var(--green-dark);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(14px, 2vw, 30px);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .nav a {
+      transition: color .2s;
+      white-space: nowrap;
+    }
+
+    .nav a:hover {
+      color: var(--green-dark);
+    }
+
+    .nav-contact {
+      padding: 11px 22px;
+      border-radius: 30px;
+      color: white;
+      background: var(--green-dark);
+    }
+
+    .menu-button {
+      display: none;
+      border: 0;
+      background: none;
+      font-size: 27px;
+      color: var(--brown);
+      cursor: pointer;
+    }
+
+    /* HERO SLIDER */
+    .hero {
+      padding: 28px 4% 55px;
+    }
+
+    .slider {
+      position: relative;
+      max-width: 1500px;
+      height: min(650px, 58vw);
+      min-height: 440px;
+      margin: auto;
+      overflow: hidden;
+      border-radius: 8px 100px 8px 8px;
+      background: var(--cream);
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .8s ease, visibility .8s;
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .slide-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      padding: 7%;
+      background: linear-gradient(
+        90deg,
+        rgba(248,246,240,.94) 0%,
+        rgba(248,246,240,.78) 34%,
+        rgba(248,246,240,0) 72%
+      );
+    }
+
+    .hero-copy {
+      max-width: 490px;
+    }
+
+    .hero-en {
+      display: block;
+      margin-bottom: 18px;
+      color: var(--green-dark);
+      font-family: Georgia, serif;
+      font-size: 13px;
+      letter-spacing: .2em;
+    }
+
+    .hero-copy h1 {
+      font-size: clamp(30px, 4vw, 52px);
+      line-height: 1.65;
+      font-weight: 600;
+      letter-spacing: .08em;
+    }
+
+    .hero-copy p {
+      margin-top: 22px;
+      font-size: 15px;
+      line-height: 2.2;
+    }
+
+    .slider-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 46px;
+      height: 46px;
+      border: 1px solid rgba(255,255,255,.8);
+      border-radius: 50%;
+      background: rgba(255,255,255,.75);
+      color: var(--brown);
+      cursor: pointer;
+      font-size: 20px;
+      z-index: 5;
+    }
+
+    .slider-arrow:hover {
+      background: white;
+    }
+
+    .slider-arrow.prev {
+      left: 20px;
+    }
+
+    .slider-arrow.next {
+      right: 20px;
+    }
+
+    .slider-dots {
+      position: absolute;
+      bottom: 25px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 10px;
+      z-index: 5;
+    }
+
+    .slider-dots button {
+      width: 8px;
+      height: 8px;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(255,255,255,.65);
+      cursor: pointer;
+    }
+
+    .slider-dots button.active {
+      width: 25px;
+      border-radius: 10px;
+      background: white;
+    }
+
+    /* COMMON */
+    .section {
+      padding: 110px 7%;
+    }
+
+    .section-inner {
+      max-width: 1160px;
+      margin: auto;
+    }
+
+    .section-heading {
+      margin-bottom: 55px;
+      text-align: center;
+    }
+
+    .section-heading .en {
+      display: block;
+      margin-bottom: 10px;
+      color: var(--green-dark);
+      font-family: Georgia, serif;
+      font-size: 13px;
+      letter-spacing: .2em;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(25px, 3vw, 36px);
+      font-weight: 600;
+      letter-spacing: .1em;
+    }
+
+    .section-heading p {
+      margin-top: 15px;
+      color: #777064;
+      font-size: 14px;
+    }
+
+    .text-center {
+      text-align: center;
+    }
+
+    .round-image {
+      overflow: hidden;
+      border-radius: 8px 70px 8px 8px;
+    }
+
+    .round-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* INTRO */
+    .intro {
+      background: var(--white);
+    }
+
+    .intro-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 8%;
+    }
+
+    .intro-image {
+      height: 430px;
+    }
+
+    .intro-text .label {
+      color: var(--green-dark);
+      font-size: 13px;
+      letter-spacing: .15em;
+    }
+
+    .intro-text h2 {
+      margin: 15px 0 25px;
+      font-size: clamp(25px, 3vw, 34px);
+      line-height: 1.7;
+      font-weight: 600;
+    }
+
+    .intro-text p {
+      color: #6d685f;
+      font-size: 14px;
+      line-height: 2.3;
+    }
+
+    /* CONCERNS */
+    .concerns {
+      background: var(--ivory);
+    }
+
+    .concern-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .concern-card {
+      padding: 32px 25px;
+      background: var(--white);
+      border-radius: 8px 45px 8px 8px;
+      text-align: center;
+    }
+
+    .concern-number {
+      color: var(--green);
+      font-family: Georgia, serif;
+      font-size: 30px;
+    }
+
+    .concern-card h3 {
+      margin: 10px 0;
+      font-size: 17px;
+      font-weight: 600;
+    }
+
+    .concern-card p {
+      color: #777064;
+      font-size: 13px;
+    }
+
+    /* STRENGTHS */
+    .strengths {
+      background: var(--cream);
+    }
+
+    .strength-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .strength-card {
+      background: var(--white);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .strength-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .strength-card .card-text {
+      padding: 25px;
+    }
+
+    .strength-card h3 {
+      margin-bottom: 10px;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .strength-card p {
+      color: #777064;
+      font-size: 13px;
+    }
+
+    /* SUPPORT */
+    .support {
+      background: var(--white);
+    }
+
+    .support-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 8%;
+    }
+
+    .support-image {
+      height: 420px;
+    }
+
+    .support-list {
+      list-style: none;
+      margin-top: 20px;
+    }
+
+    .support-list li {
+      padding: 15px 5px;
+      border-bottom: 1px solid var(--line);
+      font-size: 15px;
+    }
+
+    .support-list li::before {
+      content: "○";
+      margin-right: 12px;
+      color: var(--green-dark);
+    }
+
+    /* FACILITIES */
+    .facilities {
+      background: var(--ivory);
+    }
+
+    .facility-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+    }
+
+    .facility-card {
+      padding: 40px;
+      background: var(--white);
+      border-radius: 8px 60px 8px 8px;
+    }
+
+    .facility-card .facility-en {
+      color: var(--green-dark);
+      font-family: Georgia, serif;
+      font-size: 12px;
+      letter-spacing: .2em;
+    }
+
+    .facility-card h3 {
+      margin: 12px 0;
+      font-size: 23px;
+    }
+
+    .facility-card p {
+      color: #777064;
+      font-size: 14px;
+    }
+
+    /* GUIDE */
+    .guide {
+      background: var(--cream);
+    }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .guide-card {
+      padding: 30px 25px;
+      background: var(--white);
+      border-radius: 8px;
+    }
+
+    .guide-card h3 {
+      margin-bottom: 12px;
+      font-size: 17px;
+    }
+
+    .guide-card p {
+      color: #777064;
+      font-size: 13px;
+    }
+
+    /* ACCESS */
+    .access {
+      background: var(--white);
+    }
+
+    .access-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 45px;
+      align-items: center;
+    }
+
+    .access-info h3 {
+      margin-bottom: 20px;
+      font-size: 22px;
+    }
+
+    .access-info p {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+    }
+
+    .map-placeholder {
+      min-height: 330px;
+      display: grid;
+      place-items: center;
+      background: var(--cream);
+      color: var(--brown);
+      border-radius: 8px 60px 8px 8px;
+      font-size: 14px;
+    }
+
+    /* CONTACT */
+    .contact {
+      background: var(--green-dark);
+      color: var(--white);
+      text-align: center;
+    }
+
+    .contact .section-heading .en,
+    .contact .section-heading p {
+      color: #e0e4d9;
+    }
+
+    .contact-button {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 16px 45px;
+      border-radius: 40px;
+      background: var(--white);
+      color: var(--green-dark);
+      font-size: 14px;
+      font-weight: 700;
+      transition: .2s;
+    }
+
+    .contact-button:hover {
+      transform: translateY(-3px);
+    }
+
+    /* FOOTER */
+    .footer {
+      padding: 45px 7%;
+      background: #292923;
+      color: #f8f6f0;
+    }
+
+    .footer-inner {
+      max-width: 1160px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .footer small {
+      color: #c6c1b6;
+      font-size: 11px;
+    }
+
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 12px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .header-inner {
+        height: 76px;
+      }
+
+      .brand img {
+        width: 48px;
+        height: 48px;
+      }
+
+      .brand-name {
+        font-size: 15px;
+      }
+
+      .menu-button {
+        display: block;
+      }
+
+      .nav {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        right: 0;
+        padding: 25px 7% 35px;
+        background: var(--ivory);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 18px;
+        border-top: 1px solid var(--line);
+      }
+
+      .nav.open {
+        display: flex;
+      }
+
+      .nav a {
+        padding: 8px 0;
+      }
+
+      .nav-contact {
+        text-align: center;
+      }
+
+      .slider {
+        min-height: 420px;
+        height: 60vw;
+        border-radius: 8px 65px 8px 8px;
+      }
+
+      .section {
+        padding: 80px 6%;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .hero {
+        padding: 12px 3% 35px;
+      }
+
+      .slider {
+        height: 570px;
+        min-height: 0;
+        border-radius: 8px 45px 8px 8px;
+      }
+
+      .slide img {
+        object-position: 65% center;
+      }
+
+      .slide-overlay {
+        align-items: flex-start;
+        padding: 45px 7%;
+        background: linear-gradient(
+          180deg,
+          rgba(248,246,240,.93) 0%,
+          rgba(248,246,240,.72) 45%,
+          rgba(248,246,240,0) 100%
+        );
+      }
+
+      .hero-copy {
+        max-width: 100%;
+      }
+
+      .hero-copy h1 {
+        font-size: 30px;
+      }
+
+      .hero-copy p {
+        font-size: 13px;
+      }
+
+      .slider-arrow {
+        width: 36px;
+        height: 36px;
+        font-size: 16px;
+      }
+
+      .slider-arrow.prev {
+        left: 10px;
+      }
+
+      .slider-arrow.next {
+        right: 10px;
+      }
+
+      .intro-layout,
+      .support-layout,
+      .access-layout {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .intro-image,
+      .support-image {
+        height: 280px;
+      }
+
+      .concern-grid,
+      .strength-grid,
+      .guide-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+      }
+
+      .facility-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .facility-card {
+        padding: 30px 25px;
+      }
+
+      .section {
+        padding: 65px 6%;
+      }
+
+      .section-heading {
+        margin-bottom: 35px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="header-inner">
+      <a href="#" class="brand">
+        <!-- ロゴ画像を配置 -->
+        <img src="images/logo.png" alt="ノワール ロゴ">
+        <span class="brand-name">
+          発達支援ノワール
+          <small>NOIR DEVELOPMENT SUPPORT</small>
+        </span>
+      </a>
+
+      <button class="menu-button" id="menuButton" aria-label="メニューを開く">
+        ☰
+      </button>
+
+      <nav class="nav" id="nav">
+        <a href="#about">ノワールについて</a>
+        <a href="#strengths">ノワールの得意なこと</a>
+        <a href="#support">支援内容</a>
+        <a href="#facilities">事業所案内</a>
+        <a href="#guide">ご利用案内</a>
+        <a href="#access">アクセス</a>
+        <a href="#contact" class="nav-contact">お問い合わせ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- FIRST VIEW / SLIDER -->
+    <section class="hero">
+      <div class="slider" id="slider">
+
+        <div class="slide active">
+          <img src="images/slide-01.jpg" alt="スタッフと子どもたちが活動する様子">
+          <div class="slide-overlay">
+            <div class="hero-copy">
+              <span class="hero-en">GROWING TOGETHER</span>
+              <h1>その子らしさを、<br>大切に。</h1>
+              <p>
+                一人ひとりの個性に寄り添いながら、<br>
+                子どもたちの可能性を一緒に育んでいきます。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide">
+          <img src="images/slide-02.jpg" alt="子どもたちの困りごと">
+        </div>
+
+        <div class="slide">
+          <img src="images/slide-03.jpg" alt="専門職による支援">
+        </div>
+
+        <div class="slide">
+          <img src="images/slide-04.jpg" alt="ノワールの得意なこと">
+        </div>
+
+        <div class="slide">
+          <img src="images/slide-05.jpg" alt="支援の内容">
+        </div>
+
+        <div class="slide">
+          <img src="images/slide-06.jpg" alt="日常生活や集団行動のサポート">
+        </div>
+
+        <button class="slider-arrow prev" id="prevSlide" aria-label="前のスライド">‹</button>
+        <button class="slider-arrow next" id="nextSlide" aria-label="次のスライド">›</button>
+
+        <div class="slider-dots" id="sliderDots"></div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section intro" id="about">
+      <div class="section-inner intro-layout">
+        <div class="round-image intro-image">
+          <img src="images/about.jpg" alt="ノワールでの活動風景">
+        </div>
+        <div class="intro-text">
+          <span class="label">ABOUT NOIR</span>
+          <h2>一人ひとりの歩みに、<br>丁寧に寄り添う。</h2>
+          <p>
+            子どもたちには、それぞれ違った個性や得意なこと、
+            苦手なことがあります。
+            私たちは一人ひとりの気持ちを大切にしながら、
+            その子に合った支援を考え、成長を見守っていきます。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONCERNS -->
+    <section class="section concerns">
+      <div class="section-inner">
+        <div class="section-heading">
+          <span class="en">YOUR CONCERNS</span>
+          <h2>こんなお困りごとはありませんか？</h2>
+          <p>お子さまの気になることを、一緒に考えていきます。</p>
+        </div>
+
+        <div class="concern-grid">
+          <article class="concern-card">
+            <span class="concern-number">01</span>
+            <h3>コミュニケーション</h3>
+            <p>自分の気持ちを伝えることや、相手との関わりが難しい</p>
+          </article>
+          <article class="concern-card">
+            <span class="concern-number">02</span>
+            <h3>集団での活動</h3>
+            <p>集団行動や順番を待つことに難しさがある</p>
+          </article>
+          <article class="concern-card">
+            <span class="concern-number">03</span>
+            <h3>生活や身の回り</h3>
+            <p>日常生活の動作や身支度にサポートが必要</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- STRENGTHS -->
+    <section class="section strengths" id="strengths">
+      <div class="section-inner">
+        <div class="section-heading">
+          <span class="en">OUR STRENGTHS</span>
+          <h2>ノワールの得意なこと</h2>
+          <p>それぞれの専門性を活かした支援を行います。</p>
+        </div>
+
+        <div class="strength-grid">
+          <article class="strength-card">
+            <img src="images/strength-01.jpg" alt="専門職による支援">
+            <div class="card-text">
+              <h3>多様な専門職</h3>
+              <p>さまざまな視点から、一人ひとりに合った支援を考えます。</p>
+            </div>
+          </article>
+          <article class="strength-card">
+            <img src="images/strength-02.jpg" alt="個別の活動">
+            <div class="card-text">
+              <h3>一人ひとりに合わせた支援</h3>
+              <p>子どもの個性や発達段階に合わせて関わります。</p>
+            </div>
+          </article>
+          <article class="strength-card">
+            <img src="images/strength-03.jpg" alt="日々の活動">
+            <div class="card-text">
+              <h3>日々の経験を大切に</h3>
+              <p>遊びや生活の中で、できたという経験を積み重ねます。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUPPORT -->
+    <section class="section support" id="support">
+      <div class="section-inner support-layout">
+        <div class="support-text">
+          <div class="section-heading" style="text-align:left; margin-bottom:25px;">
+            <span class="en">SUPPORT</span>
+            <h2>支援の内容</h2>
+          </div>
+          <p>
+            お子さまの発達や生活の様子に合わせて、
+            さまざまな面からサポートします。
+          </p>
+          <ul class="support-list">
+            <li>健康・生活面のサポート</li>
+            <li>運動・感覚面のサポート</li>
+            <li>認知・行動面のサポート</li>
+            <li>言語・コミュニケーションのサポート</li>
+            <li>人との関わり・社会性のサポート</li>
+          </ul>
+        </div>
+        <div class="round-image support-image">
+          <img src="images/support.jpg" alt="支援活動の様子">
+        </div>
+      </div>
+    </section>
+
+    <!-- FACILITIES -->
+    <section class="section facilities" id="facilities">
+      <div class="section-inner">
+        <div class="section-heading">
+          <span class="en">FACILITIES</span>
+          <h2>事業所のご案内</h2>
+        </div>
+
+        <div class="facility-grid">
+          <article class="facility-card">
+            <span class="facility-en">FACILITY 01</span>
+            <h3>発達支援ノワール</h3>
+            <p>児童発達支援・放課後等デイサービス</p>
+          </article>
+          <article class="facility-card">
+            <span class="facility-en">FACILITY 02</span>
+            <h3>発達支援ノワールuno</h3>
+            <p>児童発達支援・放課後等デイサービス</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- GUIDE -->
+    <section class="section guide" id="guide">
+      <div class="section-inner">
+        <div class="section-heading">
+          <span class="en">GUIDE</span>
+          <h2>ご利用案内</h2>
+          <p>ご利用までの流れや料金についてご案内します。</p>
+        </div>
+
+        <div class="guide-grid">
+          <article class="guide-card">
+            <h3>ご利用までの流れ</h3>
+            <p>お問い合わせからご利用開始までの流れをご案内します。</p>
+          </article>
+          <article class="guide-card">
+            <h3>ご利用料金</h3>
+            <p>利用料金や実費負担についてご案内します。</p>
+          </article>
+          <article class="guide-card">
+            <h3>よくあるご質問</h3>
+            <p>ご利用に関するご質問はお問い合わせください。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACCESS -->
+    <section class="section access" id="access">
+      <div class="section-inner">
+        <div class="section-heading">
+          <span class="en">ACCESS</span>
+          <h2>アクセス</h2>
+        </div>
+
+        <div class="access-layout">
+          <div class="access-info">
+            <h3>発達支援ノワール</h3>
+            <p>住所：新潟県新潟市東区（住所を入力）</p>
+            <p>電話番号：（電話番号を入力）</p>
+            <p>営業時間：（営業時間を入力）</p>
+          </div>
+          <div class="map-placeholder">
+            Googleマップをここに設置
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section contact" id="contact">
+      <div class="section-inner">
+        <div class="section-heading">
+          <span class="en">CONTACT</span>
+          <h2>お問い合わせ</h2>
+          <p>ご相談・ご見学など、お気軽にお問い合わせください。</p>
+        </div>
+        <a href="mailto:メールアドレスを入力" class="contact-button">
+          お問い合わせはこちら
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <strong>発達支援ノワール</strong><br>
+        <small>合同会社ノワール</small>
+      </div>
+      <nav class="footer-nav">
+        <a href="#about">ノワールについて</a>
+        <a href="#support">支援内容</a>
+        <a href="#guide">ご利用案内</a>
+        <a href="#access">アクセス</a>
+        <a href="#contact">お問い合わせ</a>
+      </nav>
+    </div>
+    <div class="section-inner" style="margin-top:30px;">
+      <small>© 合同会社ノワール All Rights Reserved.</small>
+    </div>
+  </footer>
+
+  <script>
+    // MOBILE MENU
+    const menuButton = document.getElementById("menuButton");
+    const nav = document.getElementById("nav");
+
+    menuButton.addEventListener("click", () => {
+      nav.classList.toggle("open");
+      menuButton.textContent = nav.classList.contains("open") ? "×" : "☰";
+    });
+
+    nav.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        nav.classList.remove("open");
+        menuButton.textContent = "☰";
+      });
+    });
+
+    // SLIDER
+    const slides = document.querySelectorAll(".slide");
+    const dotsContainer = document.getElementById("sliderDots");
+    const prevButton = document.getElementById("prevSlide");
+    const nextButton = document.getElementById("nextSlide");
+
+    let currentSlide = 0;
+    let slideTimer;
+
+    slides.forEach((slide, index) => {
+      const dot = document.createElement("button");
+      dot.setAttribute("aria-label", `${index + 1}枚目のスライド`);
+      dot.addEventListener("click", () => {
+        showSlide(index);
+        restartTimer();
+      });
+      dotsContainer.appendChild(dot);
+    });
+
+    const dots = dotsContainer.querySelectorAll("button");
+
+    function showSlide(index) {
+      slides[currentSlide].classList.remove("active");
+      dots[currentSlide].classList.remove("active");
+
+      currentSlide = (index + slides.length) % slides.length;
+
+      slides[currentSlide].classList.add("active");
+      dots[currentSlide].classList.add("active");
+    }
+
+    function nextSlide() {
+      showSlide(currentSlide + 1);
+    }
+
+    function prevSlide() {
+      showSlide(currentSlide - 1);
+    }
+
+    function startTimer() {
+      slideTimer = setInterval(nextSlide, 6000);
+    }
+
+    function restartTimer() {
+      clearInterval(slideTimer);
+      startTimer();
+    }
+
+    nextButton.addEventListener("click", () => {
+      nextSlide();
+      restartTimer();
+    });
+
+    prevButton.addEventListener("click", () => {
+      prevSlide();
+      restartTimer();
+    });
+
+    dots[0].classList.add("active");
+    startTimer();
+  </script>
+
+</body>
+</html>
