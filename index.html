@@ -177,7 +177,7 @@
     }
 
     /* 2枚目以降の画像だけ全体を表示 */
-.slide:not(:first-child) img {
+.slide:nth-child(n+2) img {
   object-fit: contain;
   background: var(--cream);
 }
