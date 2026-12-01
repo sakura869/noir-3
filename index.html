@@ -176,6 +176,12 @@
       object-fit: cover;
     }
 
+    /* 2枚目以降の画像だけ全体を表示 */
+.slide:not(:first-child) img {
+  object-fit: contain;
+  background: var(--cream);
+}
+
     .slide-overlay {
       position: absolute;
       inset: 0;
