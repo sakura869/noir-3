@@ -459,46 +459,28 @@
 
 /* 5つの支援領域 */
 .support-area {
-  margin-bottom: 65px;
+  margin-bottom: 50px;
 }
 
-.support-subheading {
-  margin-bottom: 25px;
-  color: var(--green-dark);
-  font-size: 20px;
-  font-weight: 600;
-}
-
-.support-area-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 15px;
-}
-
-.support-area-item {
-  min-height: 125px;
-  padding: 22px;
+.support-area-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  list-style: none;
+  padding: 20px 25px;
   background: var(--ivory);
   border-radius: 8px;
 }
 
-.support-area-item span {
+.support-area-list li {
+  color: var(--brown);
+  font-size: 14px;
+}
+
+.support-area-list li::before {
+  content: "○";
+  margin-right: 9px;
   color: var(--green);
-  font-family: Georgia, serif;
-  font-size: 20px;
-}
-
-.support-area-item h4 {
-  margin-top: 10px;
-  font-size: 15px;
-  font-weight: 600;
-}
-
-.support-area-item p {
-  margin-top: 5px;
-  color: #777064;
-  font-size: 12px;
-  line-height: 1.8;
 }
 
 /* 発達特性に応じた支援 */
@@ -1290,37 +1272,15 @@
     </div>
 
     <!-- 5つの支援領域 -->
-    <div class="support-area">
-      <h3 class="support-subheading">一人ひとりに合わせた5つの支援</h3>
-
-      <div class="support-area-grid">
-        <div class="support-area-item">
-          <span>01</span>
-          <h4>健康・生活</h4>
-        </div>
-
-        <div class="support-area-item">
-          <span>02</span>
-          <h4>運動・感覚</h4>
-        </div>
-
-        <div class="support-area-item">
-          <span>03</span>
-          <h4>認知・行動</h4>
-        </div>
-
-        <div class="support-area-item">
-          <span>04</span>
-          <h4>言語・コミュニケーション</h4>
-          <p>ことばの発達や発音・滑舌など</p>
-        </div>
-
-        <div class="support-area-item">
-          <span>05</span>
-          <h4>人との関わり・社会性</h4>
-        </div>
-      </div>
-    </div>
+<div class="support-area">
+  <ul class="support-area-list">
+    <li>健康・生活</li>
+    <li>運動・感覚</li>
+    <li>認知・行動</li>
+    <li>言語・コミュニケーション</li>
+    <li>人との関わり・社会性</li>
+  </ul>
+</div>
 
     <!-- 発達特性に応じた支援 -->
     <div class="support-detail">
