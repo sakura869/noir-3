@@ -1468,6 +1468,11 @@ document.addEventListener("keydown", event => {
     closeImageModal();
   }
 });
+
+    // 更新時にURLのハッシュを削除
+if (window.location.hash) {
+  history.replaceState(null, "", window.location.pathname + window.location.search);
+}
   </script>
 
 </body>
