@@ -1469,15 +1469,24 @@ document.addEventListener("keydown", event => {
   }
 });
 
-   // 更新時にURLのハッシュを削除してページ先頭へ戻す
+// 更新時にハッシュを削除してページ先頭へ戻す
 if (window.location.hash) {
+  history.scrollRestoration = "manual";
+
   history.replaceState(
     null,
     "",
     window.location.pathname + window.location.search
   );
 
-  window.scrollTo(0, 0);
+  window.addEventListener("load", () => {
+    document.documentElement.style.scrollBehavior = "auto";
+    window.scrollTo(0, 0);
+
+    setTimeout(() => {
+      window.scrollTo(0, 0);
+    }, 100);
+  });
 }
   </script>
 
