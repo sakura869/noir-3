@@ -546,15 +546,19 @@
       font-size: 14px;
     }
 
-    .map-placeholder {
-      min-height: 330px;
-      display: grid;
-      place-items: center;
-      background: var(--cream);
-      color: var(--brown);
-      border-radius: 8px 60px 8px 8px;
-      font-size: 14px;
-    }
+   .map-placeholder {
+     height: 330px;
+     margin-top: 20px;
+     overflow: hidden;
+     border-radius: 8px;
+   }
+
+   .map-placeholder iframe {
+    width: 100%;
+    height: 100%;
+    display: block;
+    border: 0;
+   }
 
     /* CONTACT */
     .contact {
@@ -1102,7 +1106,16 @@
         <p>新潟県新潟市東区中山6丁目19-5 ウェル新潟ビル 206</p>
         <p>TEL：025-290-7625</p>
         <p>営業時間：月～土・祝 9:30～18:00</p>
-        <div class="map-placeholder">Googleマップをここに設置</div>
+        <div class="map-placeholder
+         <iframe
+          src="https://www.google.com/maps?q=新潟県新潟市東区中山6丁目19-5+ウェル新潟ビル206&output=embed"
+          width="100%"
+          height="330"
+          style="border:0;"
+          allowfullscreen
+          loading="lazy">
+         </iframe>
+        </div>
       </article>
 
       <article class="facility-card">
@@ -1113,7 +1126,16 @@
         <p>新潟県新潟市東区竹尾2丁目19-5</p>
         <p>TEL：（電話番号を入力）</p>
         <p>営業時間：（営業時間を入力）</p>
-        <div class="map-placeholder">Googleマップをここに設置</div>
+        <div class="map-placeholder">
+           <iframe
+            src="https://www.google.com/maps?q=新潟県新潟市東区竹尾2丁目19-5&output=embed"
+            width="100%"
+            height="330"
+            style="border:0;"
+            allowfullscreen
+            loading="lazy">
+           </iframe>
+        </div>
       </article>
 
     </div>
