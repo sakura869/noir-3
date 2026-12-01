@@ -494,7 +494,7 @@
       font-size: 14px;
     }
 
-  /* GUIDE */
+/* GUIDE */
 .guide {
   background: var(--cream);
 }
@@ -511,6 +511,12 @@
   background: var(--white);
   border-radius: 8px;
   overflow: hidden;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.guide-image-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(41, 43, 40, .08);
 }
 
 .image-toggle {
@@ -536,62 +542,72 @@
 }
 
 .image-toggle strong {
+  display: block;
   font-size: 17px;
   font-weight: 600;
+}
+
+.guide-note {
+  display: block;
+  margin-top: 9px;
+  color: #777064;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.7;
 }
 
 .toggle-mark {
   font-size: 24px;
   color: var(--green-dark);
+  transition: transform .3s ease;
 }
 
-.image-content {
-  display: none;
-  padding: 0 25px 25px;
+.image-toggle:hover .toggle-mark {
+  transform: rotate(90deg);
 }
 
-.image-content.open {
-  display: block;
-}
-
-.image-content img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 4px;
-}
-
-@media (max-width: 650px) {
-  .guide-image-list {
-    grid-template-columns: 1fr;
-    gap: 15px;
-  }
-}
-
-    /* IMAGE MODAL */
+/* IMAGE MODAL */
 .image-modal {
-  display: none;
+  display: flex;
   position: fixed;
   inset: 0;
   z-index: 1000;
-  background: rgba(0, 0, 0, .82);
+  background: rgba(20, 25, 20, .78);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   justify-content: center;
   align-items: center;
-  padding: 50px 30px;
+  padding: 40px 20px;
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .35s ease, visibility .35s ease;
 }
 
 .image-modal.open {
-  display: flex;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
 }
 
 .image-modal img {
-  max-width: 100%;
-  max-height: 90vh;
+  max-width: min(760px, 82vw);
+  max-height: 78vh;
   width: auto;
   height: auto;
   object-fit: contain;
   background: white;
-  border-radius: 4px;
+  border-radius: 5px;
+
+  transform: translateY(12px) scale(.97);
+  opacity: 0;
+  transition: transform .4s ease, opacity .4s ease;
+}
+
+.image-modal.open img {
+  transform: translateY(0) scale(1);
+  opacity: 1;
 }
 
 .modal-close {
@@ -607,17 +623,78 @@
 }
 
 @media (max-width: 650px) {
+  .guide-image-list {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
   .image-modal {
     padding: 45px 12px;
   }
 
   .image-modal img {
-    max-height: 85vh;
+    max-width: 92vw;
+    max-height: 82vh;
   }
 
   .modal-close {
     top: 10px;
     right: 15px;
+  }
+}
+
+    /* SUPPORT PROGRAM */
+.program-link {
+  max-width: 760px;
+  margin: 20px auto 0;
+  padding: 28px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: var(--white);
+  border-radius: 8px;
+}
+
+.program-en {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--green-dark);
+  font-family: Georgia, serif;
+  font-size: 11px;
+  letter-spacing: .18em;
+}
+
+.program-info h3 {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.program-info p {
+  margin-top: 5px;
+  color: #777064;
+  font-size: 13px;
+}
+
+.program-link a {
+  flex-shrink: 0;
+  padding: 10px 20px;
+  border-radius: 30px;
+  background: var(--green);
+  color: white;
+  font-size: 12px;
+  transition: .2s;
+}
+
+.program-link a:hover {
+  background: var(--green-dark);
+}
+
+@media (max-width: 650px) {
+  .program-link {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 24px;
   }
 }
 
@@ -745,60 +822,7 @@
   font-size: 12px;
 }
 
-/* 支援プログラム */
-.program-link {
-  max-width: 760px;
-  margin: 20px auto 0;
-  padding: 28px 30px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  background: var(--white);
-  border-radius: 8px;
-}
 
-.program-en {
-  display: block;
-  margin-bottom: 8px;
-  color: var(--green-dark);
-  font-family: Georgia, serif;
-  font-size: 11px;
-  letter-spacing: .18em;
-}
-
-.program-info h3 {
-  font-size: 17px;
-  font-weight: 600;
-}
-
-.program-info p {
-  margin-top: 5px;
-  color: #777064;
-  font-size: 13px;
-}
-
-.program-link a {
-  flex-shrink: 0;
-  padding: 10px 20px;
-  border-radius: 30px;
-  background: var(--green);
-  color: white;
-  font-size: 12px;
-  transition: .2s;
-}
-
-.program-link a:hover {
-  background: var(--green-dark);
-}
-
-@media (max-width: 650px) {
-  .program-link {
-    align-items: flex-start;
-    flex-direction: column;
-    padding: 24px;
-  }
-}
     
     /* RESPONSIVE */
     @media (max-width: 900px) {
@@ -1152,7 +1176,7 @@
       </div>
     </section>
 
- <!-- GUIDE -->
+<!-- GUIDE -->
 <section class="section guide" id="guide">
   <div class="section-inner">
     <div class="section-heading">
@@ -1170,6 +1194,7 @@
           <span>
             <small>FLOW</small>
             <strong>ご利用までの流れ</strong>
+            <span class="guide-note">ご利用開始までの流れをご案内します。</span>
           </span>
           <span class="toggle-mark">＋</span>
         </button>
@@ -1182,6 +1207,7 @@
           <span>
             <small>PRICE</small>
             <strong>ご利用料金</strong>
+            <span class="guide-note">ご利用にかかる料金についてご案内します。</span>
           </span>
           <span class="toggle-mark">＋</span>
         </button>
@@ -1202,7 +1228,7 @@
     </div>
   </div>
 </section>
-
+    
     <div class="image-modal" id="imageModal">
   <button type="button" class="modal-close" id="modalClose"
     aria-label="閉じる">×</button>
