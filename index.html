@@ -704,7 +704,7 @@
   }
 }
 
-    /* PROGRAM */
+/* PROGRAM */
 .program-link {
   max-width: 760px;
   margin: 20px auto 0;
@@ -713,14 +713,15 @@
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  background: var(--white);
+  background: var(--green-dark);
   border-radius: 8px;
+  color: var(--white);
 }
 
 .program-en {
   display: block;
   margin-bottom: 8px;
-  color: var(--green-dark);
+  color: #dce1d6;
   font-family: Georgia, serif;
   font-size: 11px;
   letter-spacing: .18em;
@@ -729,6 +730,7 @@
 .program-info h3 {
   font-size: 17px;
   font-weight: 600;
+  color: var(--white);
 }
 
 .program-info p {
@@ -1609,24 +1611,19 @@ document.addEventListener("keydown", event => {
 });
 
 // 更新時にハッシュを削除してページ先頭へ戻す
-if (window.location.hash) {
-  history.scrollRestoration = "manual";
+history.scrollRestoration = "manual";
 
+if (window.location.hash) {
   history.replaceState(
     null,
     "",
     window.location.pathname + window.location.search
   );
-
-  window.addEventListener("load", () => {
-    document.documentElement.style.scrollBehavior = "auto";
-    window.scrollTo(0, 0);
-
-    setTimeout(() => {
-      window.scrollTo(0, 0);
-    }, 100);
-  });
 }
+
+window.addEventListener("load", () => {
+  window.scrollTo(0, 0);
+});
   </script>
 
 </body>
