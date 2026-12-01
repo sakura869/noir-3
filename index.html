@@ -567,6 +567,60 @@
     gap: 15px;
   }
 }
+
+    /* IMAGE MODAL */
+.image-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, .82);
+  justify-content: center;
+  align-items: center;
+  padding: 50px 30px;
+}
+
+.image-modal.open {
+  display: flex;
+}
+
+.image-modal img {
+  max-width: 100%;
+  max-height: 90vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  background: white;
+  border-radius: 4px;
+}
+
+.modal-close {
+  position: absolute;
+  top: 18px;
+  right: 25px;
+  border: none;
+  background: none;
+  color: white;
+  font-size: 42px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+@media (max-width: 650px) {
+  .image-modal {
+    padding: 45px 12px;
+  }
+
+  .image-modal img {
+    max-height: 85vh;
+  }
+
+  .modal-close {
+    top: 10px;
+    right: 15px;
+  }
+}
+
     /* ACCESS */
     .access {
       background: var(--white);
@@ -1098,7 +1152,7 @@
       </div>
     </section>
 
-    <!-- GUIDE -->
+ <!-- GUIDE -->
 <section class="section guide" id="guide">
   <div class="section-inner">
     <div class="section-heading">
@@ -1110,29 +1164,27 @@
     <div class="guide-image-list">
 
       <div class="guide-image-item">
-        <button type="button" class="image-toggle" aria-expanded="false">
+        <button type="button" class="image-toggle"
+          data-image="ご利用の流れ.png"
+          data-alt="ご利用までの流れ">
           <span>
             <small>FLOW</small>
             <strong>ご利用までの流れ</strong>
           </span>
           <span class="toggle-mark">＋</span>
         </button>
-        <div class="image-content">
-          <img src="ご利用の流れ.png" alt="ご利用までの流れ">
-        </div>
       </div>
 
       <div class="guide-image-item">
-        <button type="button" class="image-toggle" aria-expanded="false">
+        <button type="button" class="image-toggle"
+          data-image="料金.png"
+          data-alt="ご利用料金">
           <span>
             <small>PRICE</small>
             <strong>ご利用料金</strong>
           </span>
           <span class="toggle-mark">＋</span>
         </button>
-        <div class="image-content">
-          <img src="料金.png" alt="ご利用料金">
-        </div>
       </div>
 
     </div>
@@ -1150,6 +1202,12 @@
     </div>
   </div>
 </section>
+
+    <div class="image-modal" id="imageModal">
+  <button type="button" class="modal-close" id="modalClose"
+    aria-label="閉じる">×</button>
+  <img id="modalImage" src="" alt="">
+</div>
     
     <!-- ACCESS -->
    <section class="section access" id="access">
@@ -1351,14 +1409,38 @@ contactToggle.addEventListener("click", () => {
   }
 });
 
-    // GUIDE IMAGE TOGGLE
+// GUIDE IMAGE MODAL
+const imageModal = document.getElementById("imageModal");
+const modalImage = document.getElementById("modalImage");
+const modalClose = document.getElementById("modalClose");
+
 document.querySelectorAll(".image-toggle").forEach(button => {
   button.addEventListener("click", () => {
-    const content = button.nextElementSibling;
-    const isOpen = content.classList.toggle("open");
-
-    button.setAttribute("aria-expanded", isOpen);
+    modalImage.src = button.dataset.image;
+    modalImage.alt = button.dataset.alt;
+    imageModal.classList.add("open");
+    document.body.style.overflow = "hidden";
   });
+});
+
+function closeImageModal() {
+  imageModal.classList.remove("open");
+  modalImage.src = "";
+  document.body.style.overflow = "";
+}
+
+modalClose.addEventListener("click", closeImageModal);
+
+imageModal.addEventListener("click", event => {
+  if (event.target === imageModal) {
+    closeImageModal();
+  }
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    closeImageModal();
+  }
 });
   </script>
 
