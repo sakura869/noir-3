@@ -1469,9 +1469,15 @@ document.addEventListener("keydown", event => {
   }
 });
 
-    // 更新時にURLのハッシュを削除
+   // 更新時にURLのハッシュを削除してページ先頭へ戻す
 if (window.location.hash) {
-  history.replaceState(null, "", window.location.pathname + window.location.search);
+  history.replaceState(
+    null,
+    "",
+    window.location.pathname + window.location.search
+  );
+
+  window.scrollTo(0, 0);
 }
   </script>
 
