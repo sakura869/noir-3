@@ -453,34 +453,31 @@
   line-height: 2.3;
 }
 
-.support-image {
-  height: 280px;
-}
-
-/* 5つの支援領域 */
-.support-area {
-  margin-bottom: 50px;
-}
-
-.support-area-list {
+    .support-area-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px 28px;
+  gap: 12px 20px;
   list-style: none;
-  padding: 20px 25px;
+  margin-top: 25px;
+  padding: 18px 22px;
   background: var(--ivory);
   border-radius: 8px;
 }
 
 .support-area-list li {
   color: var(--brown);
-  font-size: 14px;
+  font-size: 13px;
+  line-height: 1.8;
 }
 
 .support-area-list li::before {
   content: "○";
-  margin-right: 9px;
+  margin-right: 8px;
   color: var(--green);
+}
+    
+.support-image {
+  height: 280px;
 }
 
 /* 発達特性に応じた支援 */
@@ -1259,20 +1256,12 @@
 
     <!-- 導入部分 -->
     <div class="support-lead">
-      <div class="support-lead-text">
-        <p>
-          生活面での不安や集団行動での悩み、コミュニケーションや感覚面の課題など、
-          お子さま一人ひとりの困りごとに合わせて支援します。
-        </p>
-      </div>
+    <div class="support-lead-text">
+  <p>
+    生活面での不安や集団行動での悩み、コミュニケーションや感覚面の課題など、
+    お子さま一人ひとりの困りごとに合わせて支援します。
+  </p>
 
-      <div class="round-image support-image">
-        <img src="support.png" alt="支援活動の様子">
-      </div>
-    </div>
-
-    <!-- 5つの支援領域 -->
-<div class="support-area">
   <ul class="support-area-list">
     <li>健康・生活</li>
     <li>運動・感覚</li>
@@ -1281,6 +1270,7 @@
     <li>人との関わり・社会性</li>
   </ul>
 </div>
+      </div>
 
     <!-- 発達特性に応じた支援 -->
     <div class="support-detail">
