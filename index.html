@@ -494,28 +494,28 @@
       font-size: 14px;
     }
 
-   /* GUIDE */
+  /* GUIDE */
 .guide {
   background: var(--cream);
 }
 
 .guide-image-list {
-  max-width: 850px;
-  margin: 0 auto;
   display: grid;
-  gap: 14px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  max-width: 760px;
+  margin: 0 auto;
 }
 
 .guide-image-item {
   background: var(--white);
-  border: 1px solid var(--line);
   border-radius: 8px;
   overflow: hidden;
 }
 
 .image-toggle {
   width: 100%;
-  padding: 22px 28px;
+  padding: 30px 25px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -528,7 +528,7 @@
 
 .image-toggle small {
   display: block;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
   color: var(--green-dark);
   font-family: Georgia, serif;
   letter-spacing: .15em;
@@ -536,18 +536,13 @@
 }
 
 .image-toggle strong {
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 600;
 }
 
 .toggle-mark {
   font-size: 24px;
   color: var(--green-dark);
-  transition: transform .2s;
-}
-
-.image-toggle[aria-expanded="true"] .toggle-mark {
-  transform: rotate(45deg);
 }
 
 .image-content {
@@ -567,15 +562,11 @@
 }
 
 @media (max-width: 650px) {
-  .image-toggle {
-    padding: 18px 20px;
-  }
-
-  .image-content {
-    padding: 0 12px 15px;
+  .guide-image-list {
+    grid-template-columns: 1fr;
+    gap: 15px;
   }
 }
-
     /* ACCESS */
     .access {
       background: var(--white);
