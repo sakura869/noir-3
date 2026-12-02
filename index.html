@@ -516,6 +516,86 @@
       font-weight: 600;
     }
 
+    /* 発達特性について */
+    .development-info {
+      margin-top: 15px;
+      text-align: right;
+    }
+
+    .development-toggle {
+      background: none;
+      border: none;
+      padding: 5px 0;
+      color: #77736e;
+      font-size: 13px;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+
+    .development-toggle:hover {
+      color: #4b4742;
+    }
+
+    .toggle-mark {
+      display: inline-block;
+      margin-left: 5px;
+      font-size: 14px;
+    }
+
+    .development-detail {
+      margin-top: 15px;
+      padding: 20px;
+      background: #f5f4f1;
+      border-radius: 6px;
+      text-align: left;
+    }
+
+    .development-detail[hidden] {
+      display: none;
+    }
+
+    .development-detail h4 {
+      font-size: 14px;
+      color: #514c46;
+      margin: 15px 0 6px;
+    }
+
+    .development-detail h4:first-child {
+      margin-top: 0;
+    }
+
+    .development-detail p {
+      font-size: 13px;
+      line-height: 1.9;
+      color: #66615b;
+      margin: 0;
+    }
+
+    .development-detail .development-note {
+      border-top: 1px solid #dedbd5;
+      margin-top: 15px;
+      padding-top: 12px;
+      font-size: 12px;
+    }
+    
+    /* 支援プログラムPDFリンク */
+    .program-link {
+      margin-top: 14px;
+      text-align: right;
+    }
+
+    .program-link a {
+      display: inline-block;
+      padding: 4px 0;
+      color: var(--green-dark);
+      font-size: 13px;
+      transition: opacity .2s;
+    }
+
+    .program-link a:hover {
+      opacity: .7;
+    }
+    
     /* スタッフの経験 */
     .support-experience {
       margin-top: 35px;
@@ -651,55 +731,6 @@
       font-size: 42px;
       cursor: pointer;
       line-height: 1;
-    }
-
-    /* PROGRAM 支援プログラム*/
-    .program-link {
-      max-width: 760px;
-      margin: 20px auto 0;
-      padding: 28px 30px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      background: #E0DDD6;
-      border-radius: 8px;
-      color: var(--black);
-    }
-
-    .program-en {
-      display: block;
-      margin-bottom: 8px;
-      color: #77766F;
-      font-family: Georgia, serif;
-      font-size: 11px;
-      letter-spacing: .18em;
-    }
-
-    .program-info h3 {
-      font-size: 17px;
-      font-weight: 600;
-      color: var(--black);
-    }
-
-    .program-info p {
-      margin-top: 5px;
-      color: #625f56;
-      font-size: 13px;
-    }
-
-    .program-link a {
-      flex-shrink: 0;
-      padding: 10px 20px;
-      border-radius: 30px;
-      background: #788473;
-      color: var(--white);
-      font-size: 12px;
-      transition: .2s;
-    }
-
-    .program-link a:hover {
-      background: var(--ivory);
     }
 
     /* ACCESS アクセス */
@@ -994,13 +1025,6 @@
         gap: 15px;
       }
 
-      /* PROGRAM */
-      .program-link {
-        align-items: flex-start;
-        flex-direction: column;
-        padding: 24px;
-      }
-
       /* IMAGE MODAL */
       .image-modal {
         padding: 45px 12px;
@@ -1027,67 +1051,6 @@
       }
      }
 
-    /* 発達特性について */
-    .development-info {
-      margin-top: 15px;
-      text-align: right;
-    }
-
-    .development-toggle {
-      background: none;
-      border: none;
-      padding: 5px 0;
-      color: #77736e;
-      font-size: 13px;
-      cursor: pointer;
-      transition: color 0.3s;
-    }
-
-    .development-toggle:hover {
-      color: #4b4742;
-    }
-
-    .toggle-mark {
-      display: inline-block;
-      margin-left: 5px;
-      font-size: 14px;
-    }
-
-    .development-detail {
-      margin-top: 15px;
-      padding: 20px;
-      background: #f5f4f1;
-      border-radius: 6px;
-      text-align: left;
-    }
-
-    .development-detail[hidden] {
-      display: none;
-    }
-
-    .development-detail h4 {
-      font-size: 14px;
-      color: #514c46;
-      margin: 15px 0 6px;
-    }
-
-    .development-detail h4:first-child {
-      margin-top: 0;
-    }
-
-    .development-detail p {
-      font-size: 13px;
-      line-height: 1.9;
-      color: #66615b;
-      margin: 0;
-    }
-
-    .development-detail .development-note {
-      border-top: 1px solid #dedbd5;
-      margin-top: 15px;
-      padding-top: 12px;
-      font-size: 12px;
-    }
   </style>
 </head>
 
@@ -1380,6 +1343,11 @@
       それぞれの専門的な視点と経験を活かし、お子さまの特性に合わせた療育を行います。
     </div>
 
+    <div class="program-link">
+      <a href="支援プログラム.pdf" target="_blank" rel="noopener noreferrer">
+        支援プログラムを見る ↗
+      </a>
+    </div>
   </div>
 </section>
     
@@ -1429,19 +1397,6 @@
             <p>事業所で実施している支援プログラムをご覧いただけます。</p>
           </div>
 
-          <a href="支援プログラム.pdf" target="_blank" rel="noopener noreferrer">
-            PDFを見る <span>→</span>
-          </a>
-        </div>
-      </div>
-    </section>
-    
-        <div class="image-modal" id="imageModal">
-      <button type="button" class="modal-close" id="modalClose"
-        aria-label="閉じる">×</button>
-      <img id="modalImage" src="" alt="">
-    </div>
-    
     <!-- ACCESS -->
    <section class="section access" id="access">
  　 <div class="section-inner">
