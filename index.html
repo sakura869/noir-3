@@ -1028,91 +1028,66 @@
      }
 
     /* 発達特性について */
-.traits-accordion {
-  max-width: 850px;
-  margin: 35px auto 0;
-  background: #f1f0ec;
-  border-radius: 8px;
-  overflow: hidden;
-}
+    .development-info {
+      margin-top: 15px;
+      text-align: right;
+    }
 
-.traits-accordion summary {
-  position: relative;
-  padding: 20px 50px 20px 24px;
-  cursor: pointer;
-  list-style: none;
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--green-dark);
-}
+    .development-toggle {
+      background: none;
+      border: none;
+      padding: 5px 0;
+      color: #77736e;
+      font-size: 13px;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
 
-.traits-accordion summary::-webkit-details-marker {
-  display: none;
-}
+    .development-toggle:hover {
+      color: #4b4742;
+    }
 
-.traits-accordion summary::after {
-  content: "+";
-  position: absolute;
-  right: 24px;
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: 22px;
-  font-weight: 400;
-  color: var(--green-dark);
-}
+    .toggle-mark {
+      display: inline-block;
+      margin-left: 5px;
+      font-size: 14px;
+    }
 
-.traits-accordion[open] summary::after {
-  content: "−";
-}
+    .development-detail {
+      margin-top: 15px;
+      padding: 20px;
+      background: #f5f4f1;
+      border-radius: 6px;
+      text-align: left;
+    }
 
-.traits-content {
-  padding: 0 24px 24px;
-}
+    .development-detail[hidden] {
+      display: none;
+    }
 
-.traits-item {
-  padding: 18px 0;
-  border-top: 1px solid #deddd6;
-}
+    .development-detail h4 {
+      font-size: 14px;
+      color: #514c46;
+      margin: 15px 0 6px;
+    }
 
-.traits-item h4 {
-  margin-bottom: 9px;
-  font-size: 15px;
-  color: var(--green-dark);
-}
+    .development-detail h4:first-child {
+      margin-top: 0;
+    }
 
-.traits-item p {
-  font-size: 13px;
-  line-height: 1.9;
-  color: var(--brown);
-}
+    .development-detail p {
+      font-size: 13px;
+      line-height: 1.9;
+      color: #66615b;
+      margin: 0;
+    }
 
-.traits-note {
-  margin-top: 12px;
-  padding-top: 15px;
-  border-top: 1px solid #deddd6;
-  font-size: 11px;
-  line-height: 1.8;
-  color: #77766f;
-}
-
-@media (max-width: 768px) {
-  .traits-accordion {
-    margin-top: 25px;
-  }
-
-  .traits-accordion summary {
-    padding: 17px 42px 17px 18px;
-    font-size: 14px;
-  }
-
-  .traits-accordion summary::after {
-    right: 17px;
-  }
-
-  .traits-content {
-    padding: 0 18px 20px;
-  }
-}
+    .development-detail .development-note {
+      border-top: 1px solid #dedbd5;
+      margin-top: 15px;
+      padding-top: 12px;
+      font-size: 12px;
+    }
   </style>
 </head>
 
@@ -1354,44 +1329,50 @@
       </div>
     </div>
 
-<!-- 発達特性について -->
-<details class="traits-accordion">
-  <summary>ASD・ADHD・LDとは？</summary>
+    <!-- 発達特性について -->
+    <div class="development-info">
+      <button class="development-toggle" 
+              type="button"
+              aria-expanded="false"
+              aria-controls="development-detail">
+        ASD・ADHD・LDとは？
+        <span class="toggle-mark">＋</span>
+      </button>
 
-  <div class="traits-content">
+      <div class="development-detail" id="development-detail" hidden>
+        <div>
+          <h4>ASD（自閉スペクトラム症）</h4>
+          <p>
+            人とのコミュニケーションや対人関係に難しさがあったり、
+            特定のことへの強いこだわりや、感覚の過敏さ・鈍感さが
+            見られたりすることがあります。
+          </p>
+        </div>
 
-    <div class="traits-item">
-      <h4>ASD（自閉スペクトラム症）</h4>
-      <p>
-        人との関わり方やコミュニケーション、興味や行動のパターンなどに特性が見られます。
-        相手の気持ちや場の状況を読み取ることが難しかったり、予定の変更や見通しの立たない状況に不安を感じたりすることがあります。
-        また、特定のことに強い関心を持つ、感覚の過敏さや鈍さが見られる場合もあります。
-      </p>
+        <div>
+          <h4>ADHD（注意欠如・多動症）</h4>
+          <p>
+            集中を持続することや、順序立てて行動することが難しい、
+            じっとしていることが苦手、思いついたことをすぐに
+            行動に移すなどの特性が見られることがあります。
+          </p>
+        </div>
+
+        <div>
+          <h4>LD（学習障害）</h4>
+          <p>
+            全般的な知的発達に遅れはないものの、読む・書く・計算する
+            など、特定の学習に難しさが見られることがあります。
+          </p>
+        </div>
+
+        <p class="development-note">
+          ※これらは発達特性の一例です。特性の現れ方や程度には個人差があります。
+          診断は医師が専門的な評価を行ったうえで判断するものであり、
+          これらの特徴があることだけで診断されるものではありません。
+        </p>
+      </div>
     </div>
-
-    <div class="traits-item">
-      <h4>ADHD（注意欠如・多動症）</h4>
-      <p>
-        不注意、多動性、衝動性といった特性が見られます。
-        集中を持続することや忘れ物の管理、順序立てて行動することが難しかったり、じっとしていることや順番を待つことが苦手だったりする場合があります。
-        特性の現れ方には個人差があります。
-      </p>
-    </div>
-
-    <div class="traits-item">
-      <h4>LD（学習障害・限局性学習症）</h4>
-      <p>
-        全般的な知的発達に遅れはないものの、読む、書く、計算するなど、特定の学習に困難が見られる特性です。
-        文字を読むのに時間がかかる、文字を書くことが難しい、数の理解や計算が苦手など、困難の現れ方は一人ひとり異なります。
-      </p>
-    </div>
-
-    <p class="traits-note">
-      ※これらは発達特性についての一般的な説明です。特性の現れ方や程度には個人差があり、ここに記載した特徴があることだけで診断が決まるものではありません。診断は、発達の経過や生活上の様子などを踏まえ、医師が専門的に行います。
-    </p>
-
-  </div>
-</details>
     
     <!-- スタッフの経験 -->
     <div class="support-experience">
@@ -1402,64 +1383,64 @@
   </div>
 </section>
     
-<!-- GUIDE -->
-<section class="section guide" id="guide">
-  <div class="section-inner">
-    <div class="section-heading">
-      <span class="en">GUIDE</span>
-      <h2>ご利用案内</h2>
-      <p>ご利用までの流れや料金についてご案内します。</p>
-    </div>
+    <!-- GUIDE -->
+    <section class="section guide" id="guide">
+      <div class="section-inner">
+        <div class="section-heading">
+          <span class="en">GUIDE</span>
+          <h2>ご利用案内</h2>
+          <p>ご利用までの流れや料金についてご案内します。</p>
+        </div>
 
-    <div class="guide-image-list">
+        <div class="guide-image-list">
 
-      <div class="guide-image-item">
-        <button type="button" class="image-toggle"
-          data-image="ご利用の流れ.png"
-          data-alt="ご利用までの流れ">
-          <span>
-            <small>FLOW</small>
-            <strong>ご利用までの流れ</strong>
-            <span class="guide-note">ご利用開始までの流れをご案内します。</span>
-          </span>
-          <span class="toggle-mark">＋</span>
-        </button>
+          <div class="guide-image-item">
+            <button type="button" class="image-toggle"
+              data-image="ご利用の流れ.png"
+              data-alt="ご利用までの流れ">
+              <span>
+                <small>FLOW</small>
+                <strong>ご利用までの流れ</strong>
+                <span class="guide-note">ご利用開始までの流れをご案内します。</span>
+              </span>
+              <span class="toggle-mark">＋</span>
+            </button>
+          </div>
+
+          <div class="guide-image-item">
+            <button type="button" class="image-toggle"
+              data-image="料金.png"
+              data-alt="ご利用料金">
+              <span>
+                <small>PRICE</small>
+                <strong>ご利用料金</strong>
+                <span class="guide-note">ご利用にかかる料金についてご案内します。</span>
+              </span>
+              <span class="toggle-mark">＋</span>
+            </button>
+          </div>
+
+        </div>
+
+        <div class="program-link">
+          <div class="program-info">
+            <span class="program-en">SUPPORT PROGRAM</span>
+             <h3>支援プログラム</h3>
+            <p>事業所で実施している支援プログラムをご覧いただけます。</p>
+          </div>
+
+          <a href="支援プログラム.pdf" target="_blank" rel="noopener noreferrer">
+            PDFを見る <span>→</span>
+          </a>
+        </div>
       </div>
-
-      <div class="guide-image-item">
-        <button type="button" class="image-toggle"
-          data-image="料金.png"
-          data-alt="ご利用料金">
-          <span>
-            <small>PRICE</small>
-            <strong>ご利用料金</strong>
-            <span class="guide-note">ご利用にかかる料金についてご案内します。</span>
-          </span>
-          <span class="toggle-mark">＋</span>
-        </button>
-      </div>
-
-    </div>
-
-    <div class="program-link">
-      <div class="program-info">
-        <span class="program-en">SUPPORT PROGRAM</span>
-        <h3>支援プログラム</h3>
-        <p>事業所で実施している支援プログラムをご覧いただけます。</p>
-      </div>
-
-      <a href="支援プログラム.pdf" target="_blank" rel="noopener noreferrer">
-        PDFを見る <span>→</span>
-      </a>
-    </div>
-  </div>
-</section>
+    </section>
     
-    <div class="image-modal" id="imageModal">
-  <button type="button" class="modal-close" id="modalClose"
-    aria-label="閉じる">×</button>
-  <img id="modalImage" src="" alt="">
-</div>
+        <div class="image-modal" id="imageModal">
+      <button type="button" class="modal-close" id="modalClose"
+        aria-label="閉じる">×</button>
+      <img id="modalImage" src="" alt="">
+    </div>
     
     <!-- ACCESS -->
    <section class="section access" id="access">
@@ -1708,6 +1689,22 @@ if (window.location.hash) {
 
 window.addEventListener("load", () => {
   window.scrollTo(0, 0);
+});
+
+    document.querySelectorAll('.development-toggle').forEach(button => {
+  button.addEventListener('click', () => {
+    const detail = document.getElementById(
+      button.getAttribute('aria-controls')
+    );
+
+    const isOpen = button.getAttribute('aria-expanded') === 'true';
+
+    button.setAttribute('aria-expanded', !isOpen);
+    detail.hidden = isOpen;
+
+    button.querySelector('.toggle-mark').textContent =
+      isOpen ? '＋' : '－';
+  });
 });
   </script>
 
