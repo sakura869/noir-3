@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -11,17 +12,20 @@
   <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
+    /* =========================
+       ROOT / RESET
+    ========================= */
     :root {
-  --ivory: #f5f4f1;
-  --cream: #e9e8e2;
-  --beige: #d8d8d0;
-  --green: #87917f;
-  --green-dark: #596456;
-  --brown: #625f56;
-  --black: #292b28;
-  --white: #fcfcf9;
-  --line: #deded7;
-}
+      --ivory: #f5f4f1;
+      --cream: #e9e8e2;
+      --beige: #d8d8d0;
+      --green: #87917f;
+      --green-dark: #596456;
+      --brown: #625f56;
+      --black: #292b28;
+      --white: #fcfcf9;
+      --line: #deded7;
+    }
 
     * {
       box-sizing: border-box;
@@ -56,7 +60,9 @@
       font: inherit;
     }
 
-    /* HEADER ヘッダー */
+    /* =========================
+       HEADER
+    ========================= */
     .header {
       position: sticky;
       top: 0;
@@ -141,7 +147,9 @@
       cursor: pointer;
     }
 
-    /* HERO SLIDER スライダー */
+    /* =========================
+       HERO / SLIDER
+    ========================= */
     .hero {
       padding: 28px 4% 55px;
     }
@@ -274,7 +282,9 @@
       background: white;
     }
 
-    /* COMMON */
+    /* =========================
+       COMMON
+    ========================= */
     .section {
       padding: 110px 7%;
     }
@@ -325,7 +335,9 @@
       object-fit: cover;
     }
 
-    /* INTRO ノワールについて */
+    /* =========================
+       INTRO
+    ========================= */
     .intro {
       background: var(--white);
     }
@@ -360,7 +372,9 @@
       line-height: 2.3;
     }
 
-    /* CONCERNS お困りごと*/
+    /* =========================
+       CONCERNS
+    ========================= */
     .concerns {
       background: var(--ivory);
     }
@@ -395,7 +409,9 @@
       font-size: 13px;
     }
 
-    /* STRENGTHS ノワールの得意なこと*/
+    /* =========================
+       STRENGTHS
+    ========================= */
     .strengths {
       background: var(--cream);
     }
@@ -433,7 +449,9 @@
       font-size: 13px;
     }
 
-    /* SUPPORT 支援の内容*/
+    /* =========================
+       SUPPORT
+    ========================= */
     .support {
       background: var(--white);
     }
@@ -475,7 +493,7 @@
       margin-right: 8px;
       color: var(--green);
     }
-    
+
     .support-image {
       height: 280px;
     }
@@ -523,23 +541,27 @@
     }
 
     .development-toggle {
-      background: none;
-      border: none;
       padding: 5px 0;
-      color: #77736e;
+      border: none;
+      background: none;
+      color: var(--green-dark);
       font-size: 13px;
+      text-decoration: none;
+      text-underline-offset: 4px;
       cursor: pointer;
-      transition: color 0.3s;
+      transition: opacity .2s;
     }
 
     .development-toggle:hover {
-      color: #4b4742;
+      text-decoration: underline;
+      text-underline-offset: 4px;
     }
 
-    .toggle-mark {
+    .development-toggle .toggle-mark {
       display: inline-block;
       margin-left: 5px;
-      font-size: 14px;
+      font-size: 13px;
+      font-weight: normal;
     }
 
     .development-detail {
@@ -555,9 +577,9 @@
     }
 
     .development-detail h4 {
-      font-size: 14px;
-      color: #514c46;
       margin: 15px 0 6px;
+      color: #514c46;
+      font-size: 14px;
     }
 
     .development-detail h4:first-child {
@@ -565,19 +587,19 @@
     }
 
     .development-detail p {
+      margin: 0;
+      color: #66615b;
       font-size: 13px;
       line-height: 1.9;
-      color: #66615b;
-      margin: 0;
     }
 
     .development-detail .development-note {
-      border-top: 1px solid #dedbd5;
       margin-top: 15px;
       padding-top: 12px;
+      border-top: 1px solid #dedbd5;
       font-size: 12px;
     }
-    
+
     /* 支援プログラムPDFリンク */
     .program-link {
       margin-top: 14px;
@@ -589,40 +611,17 @@
       padding: 4px 0;
       color: var(--green-dark);
       font-size: 13px;
+      text-decoration: none;
+      text-underline-offset: 4px;
       transition: opacity .2s;
     }
 
     .program-link a:hover {
       opacity: .7;
+      text-decoration: underline;
+      text-underline-offset: 4px;
     }
 
-    .development-toggle,
-.program-link a {
-  color: var(--green-dark);
-  font-size: 13px;
-  text-decoration: none;
-  text-underline-offset: 4px;
-  cursor: pointer;
-  transition: opacity .2s;
-}
-
-.development-toggle {
-  background: none;
-  border: none;
-  padding: 5px 0;
-}
-
-.program-link a {
-  display: inline-block;
-  padding: 4px 0;
-}
-
-.development-toggle:hover,
-.program-link a:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-    
     /* スタッフの経験 */
     .support-experience {
       margin-top: 35px;
@@ -634,7 +633,9 @@
       line-height: 2.1;
     }
 
-    /* GUIDE ご利用案内*/
+    /* =========================
+       GUIDE
+    ========================= */
     .guide {
       background: var(--cream);
     }
@@ -696,7 +697,7 @@
       line-height: 1.7;
     }
 
-    .toggle-mark {
+    .image-toggle .toggle-mark {
       font-size: 24px;
       color: var(--green-dark);
       transition: transform .3s ease;
@@ -706,7 +707,9 @@
       transform: rotate(90deg);
     }
 
-    /* IMAGE MODAL ご利用案内画像*/
+    /* =========================
+       IMAGE MODAL
+    ========================= */
     .image-modal {
       display: flex;
       position: fixed;
@@ -760,7 +763,9 @@
       line-height: 1;
     }
 
-    /* ACCESS アクセス */
+    /* =========================
+       ACCESS
+    ========================= */
     .access {
       background: var(--white);
     }
@@ -802,13 +807,15 @@
     }
 
     .map-placeholder iframe {
+      display: block;
       width: 100%;
       height: 100%;
-      display: block;
       border: 0;
     }
-    
-    /* CONTACT お問い合わせ*/
+
+    /* =========================
+       CONTACT
+    ========================= */
     .contact {
       background: var(--green-dark);
       color: var(--white);
@@ -852,11 +859,13 @@
     .contact-form iframe {
       display: block;
       width: 100%;
-      border: none;
       height: 900px;
-     }
+      border: none;
+    }
 
-    /* FOOTER フッター*/
+    /* =========================
+       FOOTER
+    ========================= */
     .footer {
       padding: 45px 7%;
       background: #292923;
@@ -883,8 +892,10 @@
       gap: 20px;
       font-size: 12px;
     }
-    
-    /* RESPONSIVE */
+
+    /* =========================
+       RESPONSIVE
+    ========================= */
     @media (max-width: 900px) {
       .header-inner {
         height: 76px;
@@ -1045,7 +1056,7 @@
         flex-direction: column;
         align-items: flex-start;
       }
-      
+
       /* GUIDE */
       .guide-image-list {
         grid-template-columns: 1fr;
@@ -1076,22 +1087,16 @@
       .contact-form iframe {
         height: 1000px;
       }
-     }
-
-.development-toggle .toggle-mark {
-  font-size: 13px;
-  font-weight: normal;
-}
-    
+    }
   </style>
 </head>
 
 <body>
 
+  <!-- HEADER -->
   <header class="header">
     <div class="header-inner">
       <a href="#" class="brand">
-        <!-- ロゴ画像を配置 -->
         <img src="logo.png" alt="">
         <span class="brand-name">
           合同会社ノワール
@@ -1115,7 +1120,7 @@
 
   <main>
 
-    <!-- FIRST VIEW / SLIDER -->
+    <!-- HERO / SLIDER -->
     <section class="hero">
       <div class="slider" id="slider">
 
@@ -1166,6 +1171,7 @@
         <div class="round-image intro-image">
           <img src="about.png" alt="">
         </div>
+
         <div class="intro-text">
           <span class="label">ABOUT NOIR</span>
           <h2>一人ひとりを、<br>多角的な視点から理解する。</h2>
@@ -1196,16 +1202,19 @@
             <h3>コミュニケーション</h3>
             <p>自分の気持ちを伝えることや、相手との関わりが難しい</p>
           </article>
+
           <article class="concern-card">
             <span class="concern-number">02</span>
             <h3>集団での活動</h3>
             <p>集団行動や順番を待つことに難しさがある</p>
           </article>
+
           <article class="concern-card">
             <span class="concern-number">03</span>
             <h3>生活や身の回り</h3>
             <p>日常生活の動作や身支度にサポートが必要</p>
           </article>
+
           <article class="concern-card">
             <span class="concern-number">04</span>
             <h3>ことばや理解</h3>
@@ -1245,6 +1254,7 @@
                  在籍。</p>
             </div>
           </article>
+
           <article class="strength-card">
             <img src="strength-02.png" alt="個別の活動">
             <div class="card-text">
@@ -1252,6 +1262,7 @@
               <p>子どもの個性や発達段階に合わせて関わります。</p>
             </div>
           </article>
+
           <article class="strength-card">
             <img src="strength-03.png" alt="日々の活動">
             <div class="card-text">
@@ -1263,126 +1274,127 @@
       </div>
     </section>
 
-   <!-- SUPPORT -->
-<section class="section support" id="support">
-  <div class="section-inner">
+    <!-- SUPPORT -->
+    <section class="section support" id="support">
+      <div class="section-inner">
 
-    <div class="section-heading">
-      <span class="en">SUPPORT</span>
-      <h2>支援の内容</h2>
-    </div>
-
-    <!-- 導入部分 -->
-    <div class="support-lead">
-    <div class="support-lead-text">
-  <p>
-    生活面での不安や集団行動での悩み、コミュニケーションや感覚面の課題など、
-    お子さま一人ひとりの困りごとに合わせて支援します。
-  </p>
-
-  <ul class="support-area-list">
-    <li>健康・生活</li>
-    <li>運動・感覚</li>
-    <li>認知・行動</li>
-    <li>言語・コミュニケーション</li>
-    <li>人との関わり・社会性</li>
-  </ul>
-</div>
-
-        <div class="round-image support-image">
-    <img src="support.png" alt="支援活動の様子">
-  </div>
-</div>
-
-    <!-- 発達特性に応じた支援 -->
-    <div class="support-detail">
-      <h3 class="support-subheading">発達特性に応じた専門的な支援</h3>
-
-      <div class="support-detail-grid">
-
-        <div class="support-detail-item">
-          <h4>ASD傾向のお子さま</h4>
-          <p>
-            状況や表情、感情の理解、場面に応じた行動などを支援します。
-          </p>
+        <div class="section-heading">
+          <span class="en">SUPPORT</span>
+          <h2>支援の内容</h2>
         </div>
 
-        <div class="support-detail-item">
-          <h4>ADHD傾向のお子さま</h4>
-          <p>
-            注意を持続する力や、注意の切り替え、複数のことに注意を向ける力などを支援します。
-          </p>
+        <!-- 導入部分 -->
+        <div class="support-lead">
+          <div class="support-lead-text">
+            <p>
+              生活面での不安や集団行動での悩み、コミュニケーションや感覚面の課題など、
+              お子さま一人ひとりの困りごとに合わせて支援します。
+            </p>
+
+            <ul class="support-area-list">
+              <li>健康・生活</li>
+              <li>運動・感覚</li>
+              <li>認知・行動</li>
+              <li>言語・コミュニケーション</li>
+              <li>人との関わり・社会性</li>
+            </ul>
+          </div>
+
+          <div class="round-image support-image">
+            <img src="support.png" alt="支援活動の様子">
+          </div>
         </div>
 
-        <div class="support-detail-item">
-          <h4>LD傾向のお子さま</h4>
-          <p>
-            視覚・聴覚から得た情報を記憶や学習につなげる支援を行います。
-          </p>
+        <!-- 発達特性に応じた支援 -->
+        <div class="support-detail">
+          <h3 class="support-subheading">発達特性に応じた専門的な支援</h3>
+
+          <div class="support-detail-grid">
+            <div class="support-detail-item">
+              <h4>ASD傾向のお子さま</h4>
+              <p>
+                状況や表情、感情の理解、場面に応じた行動などを支援します。
+              </p>
+            </div>
+
+            <div class="support-detail-item">
+              <h4>ADHD傾向のお子さま</h4>
+              <p>
+                注意を持続する力や、注意の切り替え、複数のことに注意を向ける力などを支援します。
+              </p>
+            </div>
+
+            <div class="support-detail-item">
+              <h4>LD傾向のお子さま</h4>
+              <p>
+                視覚・聴覚から得た情報を記憶や学習につなげる支援を行います。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 発達特性について -->
+        <div class="development-info">
+          <button
+            class="development-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="development-detail">
+            ASD・ADHD・LDとは？
+            <span class="toggle-mark">↗</span>
+          </button>
+
+          <div class="development-detail" id="development-detail" hidden>
+            <div>
+              <h4>ASD（自閉スペクトラム症）</h4>
+              <p>
+                人とのコミュニケーションや対人関係に難しさがあったり、
+                特定のことへの強いこだわりや、感覚の過敏さ・鈍感さが
+                見られたりすることがあります。
+              </p>
+            </div>
+
+            <div>
+              <h4>ADHD（注意欠如・多動症）</h4>
+              <p>
+                集中を持続することや、順序立てて行動することが難しい、
+                じっとしていることが苦手、思いついたことをすぐに
+                行動に移すなどの特性が見られることがあります。
+              </p>
+            </div>
+
+            <div>
+              <h4>LD（学習障害）</h4>
+              <p>
+                全般的な知的発達に遅れはないものの、読む・書く・計算する
+                など、特定の学習に難しさが見られることがあります。
+              </p>
+            </div>
+
+            <p class="development-note">
+              ※これらは発達特性の一例です。特性の現れ方や程度には個人差があります。
+              診断は医師が専門的な評価を行ったうえで判断するものであり、
+              これらの特徴があることだけで診断されるものではありません。
+            </p>
+          </div>
+        </div>
+
+        <!-- スタッフの経験 -->
+        <div class="support-experience">
+          スタッフの多くは、長年にわたり医療機関や教育機関において支援に携わってきました。
+          それぞれの専門的な視点と経験を活かし、お子さまの特性に合わせた療育を行います。
+        </div>
+
+        <!-- 支援プログラムPDF -->
+        <div class="program-link">
+          <a href="支援プログラム.pdf" target="_blank" rel="noopener noreferrer">
+            ノワールの支援プログラムを見る ↗
+          </a>
         </div>
 
       </div>
-    </div>
+    </section>
 
-    <!-- 発達特性について -->
-    <div class="development-info">
-      <button class="development-toggle" 
-              type="button"
-              aria-expanded="false"
-              aria-controls="development-detail">
-        ASD・ADHD・LDとは？
-        <span class="toggle-mark">↗</span>
-      </button>
-
-      <div class="development-detail" id="development-detail" hidden>
-        <div>
-          <h4>ASD（自閉スペクトラム症）</h4>
-          <p>
-            人とのコミュニケーションや対人関係に難しさがあったり、
-            特定のことへの強いこだわりや、感覚の過敏さ・鈍感さが
-            見られたりすることがあります。
-          </p>
-        </div>
-
-        <div>
-          <h4>ADHD（注意欠如・多動症）</h4>
-          <p>
-            集中を持続することや、順序立てて行動することが難しい、
-            じっとしていることが苦手、思いついたことをすぐに
-            行動に移すなどの特性が見られることがあります。
-          </p>
-        </div>
-
-        <div>
-          <h4>LD（学習障害）</h4>
-          <p>
-            全般的な知的発達に遅れはないものの、読む・書く・計算する
-            など、特定の学習に難しさが見られることがあります。
-          </p>
-        </div>
-
-        <p class="development-note">
-          ※これらは発達特性の一例です。特性の現れ方や程度には個人差があります。
-          診断は医師が専門的な評価を行ったうえで判断するものであり、
-          これらの特徴があることだけで診断されるものではありません。
-        </p>
-      </div>
-    </div>
-    
-    <!-- スタッフの経験 -->
-    <div class="support-experience">
-      スタッフの多くは、長年にわたり医療機関や教育機関において支援に携わってきました。
-      それぞれの専門的な視点と経験を活かし、お子さまの特性に合わせた療育を行います。
-    </div>
-
-    <div class="program-link">
-      <a href="支援プログラム.pdf" target="_blank" rel="noopener noreferrer">
-        ノワールの支援プログラムを見る ↗
-      </a>
-    </div>
-  </div>
-</section>
-    
     <!-- GUIDE -->
     <section class="section guide" id="guide">
       <div class="section-inner">
@@ -1393,9 +1405,10 @@
         </div>
 
         <div class="guide-image-list">
-
           <div class="guide-image-item">
-            <button type="button" class="image-toggle"
+            <button
+              type="button"
+              class="image-toggle"
               data-image="ご利用の流れ.png"
               data-alt="ご利用までの流れ">
               <span>
@@ -1408,7 +1421,9 @@
           </div>
 
           <div class="guide-image-item">
-            <button type="button" class="image-toggle"
+            <button
+              type="button"
+              class="image-toggle"
               data-image="料金.png"
               data-alt="ご利用料金">
               <span>
@@ -1419,103 +1434,107 @@
               <span class="toggle-mark">＋</span>
             </button>
           </div>
-
         </div>
-
       </div>
     </section>
 
     <!-- ACCESS -->
-   <section class="section access" id="access">
- 　 <div class="section-inner">
-    <div class="section-heading">
-      <span class="en">ACCESS</span>
-      <h2>アクセス</h2>
-    </div>
+    <section class="section access" id="access">
+      <div class="section-inner">
+        <div class="section-heading">
+          <span class="en">ACCESS</span>
+          <h2>アクセス</h2>
+        </div>
 
-    <div class="facility-grid">
+        <div class="facility-grid">
+          <article class="facility-card">
+            <span class="facility-en">FACILITY 01</span>
+            <h3>発達支援ノワール</h3>
+            <p>児童発達支援・放課後等デイサービス</p>
+            <p>〒950-0861</p>
+            <p>新潟県新潟市東区中山6丁目19-5 ウェル新潟ビル 206</p>
+            <p>TEL：025-290-7625</p>
+            <p>営業時間：月～土・祝 9:30～18:00</p>
 
-      <article class="facility-card">
-        <span class="facility-en">FACILITY 01</span>
-        <h3>発達支援ノワール</h3>
-        <p>児童発達支援・放課後等デイサービス</p>
-        <p>〒950-0861</p>
-        <p>新潟県新潟市東区中山6丁目19-5 ウェル新潟ビル 206</p>
-        <p>TEL：025-290-7625</p>
-        <p>営業時間：月～土・祝 9:30～18:00</p>
-        
-      <div class="map-placeholder">
-        <iframe
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d800!2d139.08372359999998!3d37.9149927!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5ff4cb00485392d1%3A0x370faaeeb30777e7!2z55m66YGU5pSv5o-044OO44Ov44O844Or!5e0!3m2!1sja!2sjp!4v1796123256522!5m2!1sja!2sjp"
-          width="100%"
-          height="330"
-          style="border:0;"
-          allowfullscreen
-          loading="lazy"
-          referrerpolicy="strict-origin-when-cross-origin">
-        </iframe>
-       </div>
-      </article>
+            <div class="map-placeholder">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d800!2d139.08372359999998!3d37.9149927!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5ff4cb00485392d1%3A0x370faaeeb30777e7!2z55m66YGU5pSv5o-044OO44Ov44O844Or!5e0!3m2!1sja!2sjp!4v1796123256522!5m2!1sja!2sjp"
+                width="100%"
+                height="330"
+                style="border:0;"
+                allowfullscreen
+                loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin">
+              </iframe>
+            </div>
+          </article>
 
-      <article class="facility-card">
-        <span class="facility-en">FACILITY 02</span>
-        <h3>発達支援ノワールuno</h3>
-        <p>児童発達支援・放課後等デイサービス</p>
-        <p>〒950-0862</p>
-        <p>新潟県新潟市東区竹尾2丁目19-5</p>
-        <p>TEL：（電話番号を入力）</p>
-        <p>営業時間：（営業時間を入力）</p>
-        <div class="map-placeholder">
-           <iframe
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d800!2d139.0910712756956!3d37.91161614196802!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5ff4cbd6af893b25%3A0xa05a1cc34c7b2fa6!2z5pel5pys44CB44CSOTUwLTA4NjIg5paw5r2f55yM5paw5r2f5biC5p2x5Yy656u55bC-77yS5LiB55uu77yR77yZ4oiS77yVIOOCsOODquODvOODs-OCv-OCpuODs-erueWwvg!5e0!3m2!1sja!2sus!4v1796107488832!5m2!1sja!2sus"
-            width="100%"
-            height="330"
-            style="border:0;"
-            allowfullscreen
-            loading="lazy"
-            referrerpolicy="strict-origin-when-cross-origin">
-        </iframe>
+          <article class="facility-card">
+            <span class="facility-en">FACILITY 02</span>
+            <h3>発達支援ノワールuno</h3>
+            <p>児童発達支援・放課後等デイサービス</p>
+            <p>〒950-0862</p>
+            <p>新潟県新潟市東区竹尾2丁目19-5</p>
+            <p>TEL：（電話番号を入力）</p>
+            <p>営業時間：（営業時間を入力）</p>
+
+            <div class="map-placeholder">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d800!2d139.0910712756956!3d37.91161614196802!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5ff4cbd6af893b25%3A0xa05a1cc34c7b2fa6!2z5pel5pys44CB44CSOTUwLTA4NjIg5paw5r2f55yM5paw5r2f5biC5p2x5Yy656u55bC-77yS5LiB55uu77yR77yZ4oiS77yVIOOCsOODquODvOODs-OCv-OCpuODs-erueWwvg!5e0!3m2!1sja!2sus!4v1796107488832!5m2!1sja!2sus"
+                width="100%"
+                height="330"
+                style="border:0;"
+                allowfullscreen
+                loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin">
+              </iframe>
+            </div>
+          </article>
+        </div>
       </div>
-    </article>
-  </div>
-</div>
-</section>
-   <!-- CONTACT -->
-<section class="section contact" id="contact">
-  <div class="section-inner">
-    <div class="section-heading">
-      <span class="en">CONTACT</span>
-      <h2>お問い合わせ</h2>
-      <p>ご相談・ご見学など、お気軽にお問い合わせください。</p>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section contact" id="contact">
+      <div class="section-inner">
+        <div class="section-heading">
+          <span class="en">CONTACT</span>
+          <h2>お問い合わせ</h2>
+          <p>ご相談・ご見学など、お気軽にお問い合わせください。</p>
+        </div>
+
+        <button
+          type="button"
+          class="contact-button"
+          id="contactToggle"
+          aria-expanded="false">
+          お問い合わせフォームを開く
+        </button>
+
+        <div class="contact-form" id="contactForm">
+          <iframe
+            src="https://docs.google.com/forms/d/e/1FAIpQLSci9ClyPaBeHyqKnsIpgh6nGqeLRpV-x8E1sJ7C8qhSyth11Q/viewform?embedded=true"
+            title="お問い合わせフォーム">
+          </iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- IMAGE MODAL -->
+    <div class="image-modal" id="imageModal">
+      <button
+        type="button"
+        class="modal-close"
+        id="modalClose"
+        aria-label="閉じる">
+        ×
+      </button>
+      <img src="" alt="" id="modalImage">
     </div>
 
-    <button
-      type="button"
-      class="contact-button"
-      id="contactToggle"
-      aria-expanded="false">
-      お問い合わせフォームを開く
-    </button>
-
-    <div class="contact-form" id="contactForm">
-      <iframe
-        src="https://docs.google.com/forms/d/e/1FAIpQLSci9ClyPaBeHyqKnsIpgh6nGqeLRpV-x8E1sJ7C8qhSyth11Q/viewform?embedded=true"
-        title="お問い合わせフォーム">
-      </iframe>
-    </div>
-  </div>
-</section>
-
-<!-- IMAGE MODAL -->
-<div class="image-modal" id="imageModal">
-  <button type="button" class="modal-close" id="modalClose" aria-label="閉じる">
-    ×
-  </button>
-  <img src="" alt="" id="modalImage">
-</div>
-    
   </main>
 
+  <!-- FOOTER -->
   <footer class="footer">
     <div class="footer-inner">
       <div>
@@ -1523,6 +1542,7 @@
         <strong>発達支援ノワールuno</strong><br>
         <small>合同会社ノワール</small>
       </div>
+
       <nav class="footer-nav">
         <a href="#about">ノワールについて</a>
         <a href="#support">支援内容</a>
@@ -1531,13 +1551,16 @@
         <a href="#contact">お問い合わせ</a>
       </nav>
     </div>
+
     <div class="section-inner" style="margin-top:30px;">
       <small>© 合同会社ノワール All Rights Reserved.</small>
     </div>
   </footer>
 
   <script>
-    // MOBILE MENU
+    /* =========================
+       MOBILE MENU
+    ========================= */
     const menuButton = document.getElementById("menuButton");
     const nav = document.getElementById("nav");
 
@@ -1553,7 +1576,10 @@
       });
     });
 
-    // SLIDER
+
+    /* =========================
+       SLIDER
+    ========================= */
     const slides = document.querySelectorAll(".slide");
     const dotsContainer = document.getElementById("sliderDots");
     const prevButton = document.getElementById("prevSlide");
@@ -1564,11 +1590,14 @@
 
     slides.forEach((slide, index) => {
       const dot = document.createElement("button");
+
       dot.setAttribute("aria-label", `${index + 1}枚目のスライド`);
+
       dot.addEventListener("click", () => {
         showSlide(index);
         restartTimer();
       });
+
       dotsContainer.appendChild(dot);
     });
 
@@ -1614,87 +1643,103 @@
     dots[0].classList.add("active");
     startTimer();
 
+
+    /* =========================
+       CONTACT FORM
+    ========================= */
     const contactToggle = document.getElementById("contactToggle");
-const contactForm = document.getElementById("contactForm");
+    const contactForm = document.getElementById("contactForm");
 
-contactToggle.addEventListener("click", () => {
-  const isOpen = contactForm.classList.toggle("open");
+    contactToggle.addEventListener("click", () => {
+      const isOpen = contactForm.classList.toggle("open");
 
-  contactToggle.textContent = isOpen
-    ? "フォームを閉じる"
-    : "お問い合わせフォームを開く";
+      contactToggle.textContent = isOpen
+        ? "フォームを閉じる"
+        : "お問い合わせフォームを開く";
 
-  contactToggle.setAttribute("aria-expanded", isOpen);
+      contactToggle.setAttribute("aria-expanded", isOpen);
 
-  if (isOpen) {
-    contactForm.scrollIntoView({
-      behavior: "smooth",
-      block: "start"
+      if (isOpen) {
+        contactForm.scrollIntoView({
+          behavior: "smooth",
+          block: "start"
+        });
+      }
     });
-  }
-});
 
-// GUIDE IMAGE MODAL
-const imageModal = document.getElementById("imageModal");
-const modalImage = document.getElementById("modalImage");
-const modalClose = document.getElementById("modalClose");
 
-document.querySelectorAll(".image-toggle").forEach(button => {
-  button.addEventListener("click", () => {
-    modalImage.src = button.dataset.image;
-    modalImage.alt = button.dataset.alt;
-    imageModal.classList.add("open");
-    document.body.style.overflow = "hidden";
-  });
-});
+    /* =========================
+       GUIDE IMAGE MODAL
+    ========================= */
+    const imageModal = document.getElementById("imageModal");
+    const modalImage = document.getElementById("modalImage");
+    const modalClose = document.getElementById("modalClose");
 
-function closeImageModal() {
-  imageModal.classList.remove("open");
-  modalImage.src = "";
-  document.body.style.overflow = "";
-}
+    document.querySelectorAll(".image-toggle").forEach(button => {
+      button.addEventListener("click", () => {
+        modalImage.src = button.dataset.image;
+        modalImage.alt = button.dataset.alt;
 
-modalClose.addEventListener("click", closeImageModal);
+        imageModal.classList.add("open");
+        document.body.style.overflow = "hidden";
+      });
+    });
 
-imageModal.addEventListener("click", event => {
-  if (event.target === imageModal) {
-    closeImageModal();
-  }
-});
+    function closeImageModal() {
+      imageModal.classList.remove("open");
+      modalImage.src = "";
+      document.body.style.overflow = "";
+    }
 
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape") {
-    closeImageModal();
-  }
-});
+    modalClose.addEventListener("click", closeImageModal);
 
-// 更新時にハッシュを削除してページ先頭へ戻す
-history.scrollRestoration = "manual";
+    imageModal.addEventListener("click", event => {
+      if (event.target === imageModal) {
+        closeImageModal();
+      }
+    });
 
-if (window.location.hash) {
-  history.replaceState(
-    null,
-    "",
-    window.location.pathname + window.location.search
-  );
-}
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        closeImageModal();
+      }
+    });
 
-window.addEventListener("load", () => {
-  window.scrollTo(0, 0);
-});
 
-    document.querySelectorAll('.development-toggle').forEach(button => {
-  button.addEventListener('click', () => {
-    const detail = document.getElementById(
-      button.getAttribute('aria-controls')
-    );
+    /* =========================
+       DEVELOPMENT INFO
+    ========================= */
+    document.querySelectorAll(".development-toggle").forEach(button => {
+      button.addEventListener("click", () => {
+        const detail = document.getElementById(
+          button.getAttribute("aria-controls")
+        );
 
-    const isOpen = button.getAttribute('aria-expanded') === 'true';
+        const isOpen = button.getAttribute("aria-expanded") === "true";
 
-    button.setAttribute('aria-expanded', !isOpen);
-    detail.hidden = isOpen;
-  });
-});
+        button.setAttribute("aria-expanded", !isOpen);
+        detail.hidden = isOpen;
+      });
+    });
+
+
+    /* =========================
+       PAGE POSITION
+    ========================= */
+    // 更新時にハッシュを削除してページ先頭へ戻す
+    history.scrollRestoration = "manual";
+
+    if (window.location.hash) {
+      history.replaceState(
+        null,
+        "",
+        window.location.pathname + window.location.search
+      );
+    }
+
+    window.addEventListener("load", () => {
+      window.scrollTo(0, 0);
+    });
   </script>
 
 </body>
