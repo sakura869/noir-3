@@ -1155,27 +1155,42 @@
 
 /* 管理者挨拶：コンパクト */
 #manager {
-  padding: 75px 7%;
+  padding: 55px 7%;
+}
+
+#manager .section-heading {
+  margin-bottom: 30px;
+}
+
+#manager .section-heading .en {
+  font-size: 11px;
+  margin-bottom: 6px;
+}
+
+#manager .section-heading h2 {
+  font-size: 26px;
 }
 
 #manager .greeting-layout {
-  grid-template-columns: 280px 1fr;
-  max-width: 900px;
-  gap: 5%;
+  grid-template-columns: 220px 1fr;
+  max-width: 780px;
+  gap: 35px;
+  margin: 0 auto;
+  align-items: center;
 }
 
 #manager .greeting-photo {
-  height: 260px;
+  height: 210px;
 }
 
 #manager .greeting-text h3 {
-  font-size: 21px;
-  margin-bottom: 14px;
+  font-size: 19px;
+  margin-bottom: 10px;
 }
 
 #manager .greeting-text p {
   font-size: 13px;
-  line-height: 2;
+  line-height: 1.9;
 }
 
 /* Instagram icon */
@@ -1211,16 +1226,16 @@
 /* スマートフォン */
 @media (max-width: 650px) {
   #manager {
-    padding: 60px 7%;
+    padding: 45px 7%;
   }
 
   #manager .greeting-layout {
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: 18px;
   }
 
   #manager .greeting-photo {
-    height: 230px;
+    height: 200px;
   }
 }
   </style>
