@@ -1153,7 +1153,8 @@
       }
     }
 
-    #manager {
+/* 管理者挨拶：コンパクト */
+#manager {
   padding: 75px 7%;
 }
 
@@ -1177,20 +1178,7 @@
   line-height: 2;
 }
 
-@media (max-width: 650px) {
-  #manager {
-    padding: 60px 7%;
-  }
-
-  #manager .greeting-layout {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-
-  #manager .greeting-photo {
-    height: 230px;
-
-    /* Instagram icon */
+/* Instagram icon */
 .instagram-icon-link {
   display: inline-flex;
   align-items: center;
@@ -1219,6 +1207,20 @@
   fill: currentColor;
   stroke: none;
 }
+
+/* スマートフォン */
+@media (max-width: 650px) {
+  #manager {
+    padding: 60px 7%;
+  }
+
+  #manager .greeting-layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  #manager .greeting-photo {
+    height: 230px;
   }
 }
   </style>
