@@ -1152,6 +1152,75 @@
         height: 1000px;
       }
     }
+
+    #manager {
+  padding: 75px 7%;
+}
+
+#manager .greeting-layout {
+  grid-template-columns: 280px 1fr;
+  max-width: 900px;
+  gap: 5%;
+}
+
+#manager .greeting-photo {
+  height: 260px;
+}
+
+#manager .greeting-text h3 {
+  font-size: 21px;
+  margin-bottom: 14px;
+}
+
+#manager .greeting-text p {
+  font-size: 13px;
+  line-height: 2;
+}
+
+@media (max-width: 650px) {
+  #manager {
+    padding: 60px 7%;
+  }
+
+  #manager .greeting-layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  #manager .greeting-photo {
+    height: 230px;
+
+    /* Instagram icon */
+.instagram-icon-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  color: inherit;
+  transition: opacity .3s;
+}
+
+.instagram-icon-link:hover {
+  opacity: .6;
+}
+
+.instagram-icon-link svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.instagram-icon-link .instagram-dot {
+  fill: currentColor;
+  stroke: none;
+}
+  }
+}
   </style>
 </head>
 
@@ -1179,6 +1248,17 @@
         <a href="#access">アクセス</a>
         <a href="greeting.html">代表hご挨拶</a>
         <a href="#contact" class="nav-contact">お問い合わせ</a>
+        <a href="https://www.instagram.com/noir_niigata/"
+           class="instagram-icon-link"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Instagram">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="5"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="18" cy="6" r="1" class="instagram-dot"/>
+          </svg>
+        </a>
       </nav>
     </div>
   </header>
@@ -1645,6 +1725,17 @@
         <a href="#access">アクセス</a>
         <a href="greeting.html">代表ご挨拶</a>
         <a href="#contact">お問い合わせ</a>
+        <a href="https://www.instagram.com/noir_niigata/"
+           class="instagram-icon-link"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Instagram">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="5"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="18" cy="6" r="1" class="instagram-dot"/>
+          </svg>
+        </a>
       </nav>
     </div>
 
